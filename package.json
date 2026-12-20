@@ -1,0 +1,29 @@
+{
+  "name": "docparse-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to batch-convert PDF/image invoices & receipts into structured JSON, CSV, or French FEC via DocParse (Creasework).",
+  "bin": {
+    "docparse": "./docparse.js"
+  },
+  "main": "./docparse.js",
+  "files": [
+    "docparse.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "invoice-ocr",
+    "pdf-to-json",
+    "receipt-scanner",
+    "fec",
+    "accounting",
+    "vat",
+    "iban",
+    "cli"
+  ],
+  "author": "Creasework <hello@creasework.com>",
+  "homepage": "https://docparse.creasework.com",
+  "license": "MIT"
+}
