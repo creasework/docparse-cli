@@ -4,6 +4,10 @@ Zero-dependency Node.js CLI to batch-convert **PDF/image invoices and receipts**
 
 No LLM hallucinations. Zero third-party AI API calls — processed on Creasework's own server (OVHcloud Canada). Extracts vendor name, EU/FR VAT (`TVA` / `SIRET` / `SIREN`), invoice number, ISO dates, subtotal/tax/total, `IBAN`/`BIC`, PO number, and line items.
 
+
+> **Not a developer? Try the [No-Code Batch PDF → Excel/FEC Workspace →](https://docparse.creasework.com/workspace)**  
+> Drag & drop up to **5 invoices free** (or **25** with an API key) in your browser → export formula-safe **Excel CSV** (UTF-8 BOM) or **balanced 18-column DGFiP French FEC**.
+
 ## Quick Start
 
 ```bash
@@ -35,7 +39,7 @@ node docparse.js url https://example.com/invoice.pdf --format json
 | **Pro** *(Most Popular)* | **€79/mo** | €790/yr | **2,500 docs** + batch/webhook workflows |
 | **Agency** | **€199/mo** | €1,990/yr | **10,000 docs** |
 
-**1-Click Subscribe (mints API key automatically):** [Starter €29/mo](https://docparse.creasework.com/buy/instant?pack=starter_monthly&ref=github) · [**Pro €79/mo**](https://docparse.creasework.com/buy/instant?pack=pro_monthly&ref=github) · [Agency €199/mo](https://docparse.creasework.com/buy/instant?pack=agency_monthly&ref=github) · [All plans & live demo](https://docparse.creasework.com/pricing)
+**Plans (20% off first 3 mo auto-applied via `FOUNDING20`):** [Starter €29/mo](https://docparse.creasework.com/pricing?ref=github) · [**Pro €79/mo**](https://docparse.creasework.com/pricing?ref=github) · [Agency €199/mo](https://docparse.creasework.com/pricing?ref=github) · [All plans & live demo](https://docparse.creasework.com/pricing)
 
 ## Support & License
 
