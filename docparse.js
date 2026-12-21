@@ -17,8 +17,8 @@ const SUPPORTED_EXTS = new Map([
 ]);
 const MAX_FILES = 200;
 const MAX_BYTES = 10 * 1024 * 1024;
-const UPGRADE_URL = `${DEFAULT_BASE}/buy/instant?pack=starter_monthly&ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/buy/instant?pack=pro_monthly&ref=github`;
+const UPGRADE_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
 
 function parseArgs(argv) {
   const pos = [];
