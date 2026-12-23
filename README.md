@@ -32,14 +32,15 @@ node docparse.js url https://example.com/invoice.pdf --format json
 
 ## Pricing (EUR — 2 Months Free on Annual)
 
-| Plan | Monthly | Annual | Included / mo |
+| Plan | Monthly *(FOUNDING20 × 3 mo)* | Annual | Included / mo |
 | :--- | ---: | ---: | ---: |
 | **Free** | €0 | €0 | **15 docs** (no signup) |
-| **Starter** | **€29/mo** | €290/yr | **500 docs** (JSON, CSV, French FEC) |
-| **Pro** *(Most Popular)* | **€79/mo** | €790/yr | **2,500 docs** + batch/webhook workflows |
-| **Agency** | **€199/mo** | €1,990/yr | **10,000 docs** |
+| **Solo** | **€7.20/mo** *(reg. €9)* | €90/yr | **120 docs** (JSON, CSV, French FEC) |
+| **Starter** | **€23.20/mo** *(reg. €29)* | €290/yr | **500 docs** (JSON, CSV, French FEC) |
+| **Pro** *(Most Popular)* | **€63.20/mo** *(reg. €79)* | €790/yr | **2,500 docs** + batch/webhook workflows |
+| **Agency** | **€159.20/mo** *(reg. €199)* | €1,990/yr | **10,000 docs** |
 
-**Plans (20% off first 3 mo auto-applied via `FOUNDING20`):** [Starter €29/mo](https://docparse.creasework.com/pricing?ref=github) · [**Pro €79/mo**](https://docparse.creasework.com/pricing?ref=github) · [Agency €199/mo](https://docparse.creasework.com/pricing?ref=github) · [All plans & live demo](https://docparse.creasework.com/pricing)
+**Plans (20% off first 3 mo auto-applied via `FOUNDING20`):** [Solo €7.20/mo](https://docparse.creasework.com/pricing?ref=github) · [Starter €23.20/mo](https://docparse.creasework.com/pricing?ref=github) · [**Pro €63.20/mo**](https://docparse.creasework.com/pricing?ref=github) · [Agency €159.20/mo](https://docparse.creasework.com/pricing?ref=github) · [All plans & live demo](https://docparse.creasework.com/pricing)
 
 ## Support & License
 
