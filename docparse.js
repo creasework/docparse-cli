@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 // Zero-dependency CLI for DocParse (Creasework — https://docparse.creasework.com).
-// Batch-converts PDF/image invoices & receipts into deterministic JSON, accounting CSV, or French FEC.
+// Batch-converts PDF/image invoices & receipts into deterministic JSON, accounting CSV, or 18-col French FEC.
+// Hosted on OVHcloud Canada — zero third-party LLM calls.
 
 const fs = require('fs');
 const path = require('path');
@@ -17,8 +18,8 @@ const SUPPORTED_EXTS = new Map([
 ]);
 const MAX_FILES = 200;
 const MAX_BYTES = 10 * 1024 * 1024;
-const UPGRADE_URL = `${DEFAULT_BASE}/pricing?ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRICING_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const SUITE_PRICING_URL = 'https://creasework.com/pricing/';
 
 function parseArgs(argv) {
   const pos = [];
@@ -72,7 +73,8 @@ function requireKey(flags) {
   if (!k) {
     console.error('Missing API key. Pass --api-key KEY or set DOCPARSE_API_KEY.');
     console.error('Free key (15 docs/mo, no signup): docparse free-key');
-    console.error(`Starter €29/mo (500 docs): ${UPGRADE_URL}`);
+    console.error(`Solo €7.20/mo (120 docs, FOUNDING20): ${PRICING_URL}`);
+    console.error(`Builder Pass €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant): ${SUITE_PRICING_URL}`);
     process.exit(1);
   }
   return k;
@@ -86,7 +88,7 @@ function printHttpError(status, body, label) {
   } catch {}
   console.error(`Error (${label}, HTTP ${status}): ${msg}`);
   if (status === 401 || status === 402 || status === 429) {
-    console.error(`Upgrade (2 mo free annual): Starter €29/mo ${UPGRADE_URL} | Pro €79/mo ${PRO_URL}`);
+    console.error(`Upgrade (FOUNDING20 -20% × 3 mo): Solo €7.20/mo / Starter €23.20/mo ${PRICING_URL} | Builder Pass €23.20/mo (7/7 instant) ${SUITE_PRICING_URL}`);
   }
 }
 
@@ -128,7 +130,7 @@ function mergeTabular(chunks) {
 }
 
 function usage() {
-  console.log(`docparse-cli — Deterministic Invoice & Receipt Extractor (Creasework)
+  console.log(`docparse-cli — Deterministic Invoice & Receipt Extractor (JSON / CSV / 18-col FEC, Creasework)
 
 Usage:
   docparse free-key                                  Mint a free API key (15 docs/mo)
@@ -140,9 +142,11 @@ Env:
   DOCPARSE_API_KEY   Your DocParse API key
   DOCPARSE_BASE_URL  Override API base URL (default ${DEFAULT_BASE})
 
-Plans (2 mo free annual):
-  Starter €29/mo (500 docs)  ${UPGRADE_URL}
-  Pro     €79/mo (2,500 docs) ${PRO_URL}`);
+Plans (FOUNDING20 -20% × 3 mo auto-applied; 2 mo free annual):
+  Solo    €7.20/mo  (reg. €9,  120 docs/mo)                   ${PRICING_URL}
+  Starter €23.20/mo (reg. €29, 500 docs/mo)                   ${PRICING_URL}
+  Pro     €63.20/mo (reg. €79, 2,500 docs/mo)                 ${PRICING_URL}
+  Builder €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant)  ${SUITE_PRICING_URL}`);
 }
 
 async function main() {
